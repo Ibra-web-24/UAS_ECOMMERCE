@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAPALASIU - Lestari Alamku, Jayalah Organisasiku</title>
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #1b3a24; /* Deep Forest Green */
+            --primary-light: #2d5a37;
+            --accent: #d4a373; /* Warm Earth Gold */
+            --accent-hover: #b8875b;
+            --dark: #142318; /* Dark Green-Black */
+            --light: #f4f6f4; /* Soft Light Background */
+            --white: #ffffff;
+            --text-dark: #2b3a30;
+            --text-muted: #66756c;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Utility Components */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 163, 115, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: transparent;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            background-color: var(--primary);
+            padding: 12px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .logo svg {
+            fill: var(--accent);
+            width: 32px;
+            height: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background-color: var(--white);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(20, 35, 24, 0.75), rgba(20, 35, 24, 0.6)), 
+                        url('assets/image/hero.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 40px 0;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stats-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stats-item p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Tentang Kami Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .vimi-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .vimi-item {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .vimi-item h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .vimi-item p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Divisi Section */
+        .divisions {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .divisions-grid {
+            display: grid;
+            /* Diubah menjadi 3 kolom karena sekarang hanya ada 3 divisi */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .div-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px 24px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .div-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(20, 35, 24, 0.1);
+        }
+
+        .div-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(27, 58, 36, 0.05);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: var(--transition);
+        }
+
+        .div-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: var(--primary);
+            transition: var(--transition);
+        }
+
+        .div-card:hover .div-icon {
+            background-color: var(--primary);
+        }
+
+        .div-card:hover .div-icon svg {
+            fill: var(--accent);
+        }
+
+        .div-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .div-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent, rgba(20, 35, 24, 0.9));
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay span {
+            transform: translateY(0);
+        }
+
+        /* Alur Pendaftaran (FAQ / Timeline style) */
+        .recruitment {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 31px;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background-color: rgba(27, 58, 36, 0.15);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 64px;
+            height: 64px;
+            background-color: var(--white);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            z-index: 5;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-content {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* FAQ Accordion (Pure HTML/CSS) */
+        .faq-section {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            background-color: var(--light);
+            padding: 16px 24px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        details[open] {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        summary {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        details[open] summary::after {
+            content: '−';
+            transform: rotate(180deg);
+        }
+
+        details p {
+            margin-top: 12px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--accent);
+        }
+
+        .contact-item span {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0b150e;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+        }
+
+        footer strong {
+            color: var(--accent);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .divisions-grid {
+                /* Supaya tetap bagus di tablet, bisa kita buat fleksibel */
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 30px 24px;
+                gap: 20px;
+                box-shadow: var(--shadow);
+                display: none;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            .about-wrapper, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-img {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid, .divisions-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .vimi-box {
+                grid-template-columns: 1fr;
+            }
+            .timeline::before {
+                left: 21px;
+            }
+            .timeline-number {
+                width: 44px;
+                height: 44px;
+                font-size: 1rem;
+            }
+            .timeline-item {
+                padding-left: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="assets/image/logo-mapala.png" alt="Logo Mapala" height="40">
+                MAPALASIU
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#" class="nav-link active">Beranda</a></li>
+                <li><a href="#about" class="nav-link">Profil</a></li>
+                <li><a href="#divisions" class="nav-link">Divisi</a></li>
+                <li><a href="#gallery" class="nav-link">Galeri</a></li>
+                <li><a href="#recruitment" class="nav-link">Pendaftaran</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Jelajah Batas Ego,<br>Menyatu dengan <span>Alam Raya</span></h1>
+            <p>Wadah berkumpulnya mahasiswa pecinta alam yang berkomitmen pada konservasi lingkungan, persaudaraan erat, dan petualangan sejati.</p>
+            <div class="hero-buttons">
+                <a href="#recruitment" class="btn btn-primary">Gabung Sekarang</a>
+                <a href="#about" class="btn btn-outline">Pelajari Profil</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Box -->
+    <div class="container">
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stats-item">
+                    <h3>17+</h3>
+                    <p>Tahun Mengabdi</p>
+                </div>
+                <div class="stats-item">
+                    <h3>15+</h3>
+                    <p>Anggota Aktif</p>
+                </div>
+                <div class="stats-item">
+                    <h3>24+</h3>
+                    <p>Puncak Gunung</p>
+                </div>
+                <div class="stats-item">
+                    <h3>3</h3>
+                    <p>Divisi Khusus</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Profil / Tentang Kami -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-img">
+                    <img src="assets/image/about.png" alt="Kegiatan Mapala">
+                </div>
+                <div class="about-text">
+                    <div style="text-align: left; margin-bottom: 20px;" class="section-title">
+                        <h2 style="font-size: 2rem;">Siapa Kami?</h2>
+                    </div>
+                    <h3>MAPALASIU</h3>
+                    <p>Didirikan sejak 1 Mei tahun 2009, MAPALASIU merupakan Unit Kegiatan Mahasiswa yang bergerak di bidang kepencintaalaman dan petualangan alam bebas. Kami bukan sekadar penjelajah, melainkan agen konservasi yang menjunjung tinggi Kode Etik Pencinta Alam Indonesia.</p>
+                    <p>Melalui pendidikan karakter berbasis alam, kami mencetak kader yang tangguh, mandiri, serta memiliki kepedulian sosial-lingkungan yang tinggi.</p>
+                    
+                    <div class="vimi-box">
+                        <div class="vimi-item">
+                            <h4>Visi</h4>
+                            <p>Organisasi ini bertujuan untuk menumbuhkan, memupuk, membina dan mengembangkan kecintaan terhadap alam beserta segenap isinya sebagai pernyataan rasa cinta terhadap Tuhan sebagai pencipta.</p>
+                        </div>
+                        <div class="vimi-item">
+                            <h4>Misi</h4>
+                            <p>Didalam usaha mencapai tujuannya, organisasi ini baik sendiri maupun bekerjasama dengan organisasi-organisasi dan badan-badan lain yang seasas dengannya, menyelenggarakan usaha-usaha, kegiatan-kegiatan serta tindakan-tindakan yang positif untuk mengenal dan mencintai alam, kemanusiaan dan ilmu pengetahuan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divisi Kegiatan -->
+    <section id="divisions" class="divisions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Divisi Operasional</h2>
+                <p>Spesialisasi keahlian dan minat petualangan di alam bebas</p>
+            </div>
+            <div class="divisions-grid">
+                <!-- Divisi 1: Mountaineering -->
+                <div class="div-card">
+                    <div class="div-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14,6L10.25,11L13.25,15L18,9L22,15H2L7,8L10.5,13L14,6Z"/>
+                        </svg>
+                    </div>
+                    <h3>Mountaineering</h3>
+                    <p>Pendakian gunung, navigasi darat tingkat lanjut, teknik survival, dan manajemen perjalanan ekspedisi hutan belantara.</p>
+                </div>
+                <!-- Divisi 2: Rock Climbing -->
+                <div class="div-card">
+                    <div class="div-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19,10.5C19,11.33 18.33,12 17.5,12C16.67,12 16,11.33 16,10.5C16,9.67 16.67,9 17.5,9C18.33,9 19,9.67 19,10.5M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16,17H8V16C8,14.67 10.67,14 12,14C13.33,14 16,14.67 16,16V17Z"/>
+                        </svg>
+                    </div>
+                    <h3>Rock Climbing</h3>
+                    <p>Pemanjatan tebing alam maupun dinding buatan, penguasaan tali-temali (ropework), dan teknik penyelamatan vertikal (vertical rescue).</p>
+                </div>
+                <!-- Divisi 3: Environment (Lingkungan Hidup) -->
+                <div class="div-card">
+                    <div class="div-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+                        </svg>
+                    </div>
+                    <h3>Environment (Lingkungan Hidup)</h3>
+                    <p>Fokus pada aksi konservasi alam, reboisasi, manajemen pengelolaan sampah, serta edukasi kesadaran pelestarian lingkungan hidup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Kegiatan -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Galeri Kegiatan</h2>
+                <p>Dokumentasi perjalanan, tawa, dan perjuangan kami di lapangan</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/image/expedisi.png" alt="Ekspedisi Gunung">
+                    <div class="gallery-overlay"><span>Ekspedisi Gunung Aseupan</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/image/rc.jpeg" alt="Panjat Tebing">
+                    <div class="gallery-overlay"><span>Latihan Gabungan Rock Climbing</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/image/donor.jpeg" alt="Camp">
+                    <div class="gallery-overlay"><span>Donor Darah</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/image/ultah.jpeg" alt="Arung Jeram">
+                    <div class="gallery-overlay"><span>Perayaan Milad MAPALASIU</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/image/penanaman.png" alt="Konservasi">
+                    <div class="gallery-overlay"><span>Aksi Reboisasi Gunung Kembar</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/image/gp.jpeg" alt="Caving">
+                    <div class="gallery-overlay"><span>Eksplorasi Jalur Gunung Pinang</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alur Pendaftaran -->
+    <section id="recruitment" class="recruitment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Alur Penerimaan Anggota Baru</h2>
+                <p>Tahapan pendidikan untuk menjadi Anggota Muda MAPALASIU</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Pendaftaran Online & Administrasi</h3>
+                        <p>Mengisi formulir pendaftaran digital, melampirkan surat izin orang tua, serta menyertakan surat keterangan sehat dari dokter resmi.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>Tes Fisik & Wawancara</h3>
+                        <p>Uji kesamaptaan jasmani ringan untuk mengukur ketahanan fisik awal, dilanjutkan sesi wawancara untuk mendalami komitmen dan mentalitas calon anggota.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Materi Kelas (Pradiksar)</h3>
+                        <p>Pembekalan teori dasar kepencintaalaman, pengenalan alat-alat navigasi, manajemen perjalanan, dan materi pertolongan pertama (PPGD).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>Pendidikan Dasar (DIKSAR)</h3>
+                        <p>Aplikasi lapangan selama 4 hari di hutan-gunung untuk menguji ketahanan, kekompakan tim, dan pelantikan resmi sebagai Anggota Muda.</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#contact" class="btn btn-primary">Isi Formulir Pendaftaran</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pertanyaan Umum (FAQ)</h2>
+                <p>Hal-hal yang sering ditanyakan mengenai keanggotaan Mapala</p>
+            </div>
+            <div class="faq-wrapper">
+                <details>
+                    <summary>Apakah harus punya keahlian khusus sebelum bergabung?</summary>
+                    <p>Sama sekali tidak. Mapala adalah wadah belajar. Semua keahlian, mulai dari tali-temali, mendaki, hingga survival akan diajarkan dari nol selama masa Pradiksar.</p>
+                </details>
+                <details>
+                    <summary>Apakah kegiatan Mapala akan mengganggu perkuliahan?</summary>
+                    <p>Tidak, asalkan Anda bisa mengatur waktu dengan baik. Kami mengutamakan asas "Akademik Tetap Nomor Satu, Organisasi Berjalan Beriringan". Banyak pengurus kami yang lulus tepat waktu dengan IPK memuaskan.</p>
+                </details>
+                <details>
+                    <summary>Bagaimana dengan masalah peralatan? Apakah mahal?</summary>
+                    <p>Untuk tahap awal dan pendidikan dasar, seluruh peralatan teknis kelompok (tali, tenda, alat panjat, perahu) disediakan sepenuhnya oleh sekretariat organisasi.</p>
+                </details>
+                <details>
+                    <summary>Apakah perempuan bisa bergabung dan ikut semua divisi?</summary>
+                    <p>Tentu saja. Di alam bebas tidak ada perbedaan gender. Semua anggota, baik laki-laki maupun perempuan, mendapatkan hak pendidikan, pelatihan, dan kesempatan menduduki posisi operasional yang setara.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Mari Berproses Bersama</h3>
+                    <p>Punya pertanyaan lebih lanjut atau ingin langsung mendaftar? Jangan ragu untuk menghubungi kami atau langsung datang ke Sekretariat untuk sekadar menyeduh kopi bersama.</p>
+                    <ul class="contact-details">
+                        <li class="contact-item">
+                            <svg viewBox="0 0 24 24"><path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></svg>
+                            <span>Gedung UKM Bersama, Kampus STTIKOM INSAN UNGGUL</span>
+                        </li>
+                        <li class="contact-item">
+                            <svg viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
+                            <span>+62 85842659724 (Humas)</span>
+                        </li>
+                        <li class="contact-item">
+                            <svg viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6A2,2 0 0,0 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+                            <span>siumapala@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="contact-form">
+                    <form onsubmit="event.preventDefault(); alert('Pendaftaran simulasi berhasil dikirim!');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="NIM / Jurusan" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Alamat Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Nomor WhatsApp" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Alasan ingin bergabung dengan Mapala..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Formulir</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <strong>MAPALASIU</strong>. All Rights Reserved. Developed for Student Activity Unit Showcase.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Vanilla untuk Interaktivitas Ringan -->
+    <script>
+        // Efek Navbar Berganti Warna Saat Di-scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle Menu Mobile
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            
+            // Animasi tombol burger sederhana
+            const spans = mobileMenu.querySelectorAll('span');
+            spans.forEach(span => span.style.transition = 'all 0.3s ease');
+            if (navMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(6px, 6px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Tutup menu mobile ketika link di-klik
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const spans = mobileMenu.querySelectorAll('span');
+                spans.forEach(span => span.style.transform = 'none');
+                spans[1].style.opacity = '1';
+                
+                // Set active class
+                navLinks.forEach(nl => nl.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
